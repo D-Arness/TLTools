@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Being Prepared for Uni — Study Skills Module</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+/* ─── Reset ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ─── Tokens ─── */
+:root {
+  /* Brand */
+  --crimson:     #A71D2A;
+  --crimson-dk:  #5C0F16;
+  --crimson-md:  #C22F3D;
+  --crimson-lt:  #F8E8E9;
+  --slate:          #5B5457;
+  --slate-lt:       #EEECEB;
+
+  /* Soft semantic accents — used for meaning-coded diagram elements */
+  --sem-green:      #5A7A4E;
+  --sem-green-lt:   #E7EFE3;
+  --sem-red:        #A85252;
+  --sem-red-lt:     #F5E7E7;
+  --sem-blue:       #4C6E8C;
+  --sem-blue-lt:    #E6ECF2;
+
+  /* Neutrals */
+  --ink:           #221F20;
+  --ink-md:        #4A4547;
+  --ink-lt:        #7A7577;
+  --cream:         #FDFBFA;
+  --parchment:     #F2F0EF;
+  --parchment-dk:  #E4E1E0;
+  --white:         #FFFFFF;
+  --border:        #D8D5D4;
+
+  /* Typography — all-sans */
+  --font-display:  'IBM Plex Sans', system-ui, sans-serif;
+  --font-body:     'IBM Plex Sans', system-ui, sans-serif;
+
+  /* Radii */
+  --r-sm: 5px;
+  --r-md: 10px;
+  --r-lg: 18px;
+
+  /* Shadows */
+  --sh-sm: 0 1px 4px rgba(34,31,32,.07);
+  --sh-md: 0 4px 18px rgba(34,31,32,.10);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink-md);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+#hero {
+  background: var(--crimson-dk);
+  color: var(--white);
+  padding: 56px 24px 52px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+#hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 55% at 50% 120%, rgba(201,162,39,.18) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 20px;
+  position: relative;
+}
+
+#hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 20px;
+  position: relative;
+  letter-spacing: -.02em;
+}
+#hero h1 em {
+  font-style: normal;
+  font-weight: 300;
+  color: var(--white);
+  display: block;
+  font-size: .75em;
+  letter-spacing: .01em;
+  margin-top: 6px;
+}
+
+.hero-sub {
+  font-size: 1rem;
+  color: rgba(255,255,255,.70);
+  max-width: 520px;
+  margin: 0 auto 32px;
+  line-height: 1.7;
+  font-weight: 300;
+  position: relative;
+}
+
+.hero-tags {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  position: relative;
+}
+.hero-tag {
+  font-size: 12px;
+  color: rgba(255,255,255,.55);
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 99px;
+  padding: 5px 14px;
+  font-weight: 400;
+}
+
+/* ══════════════════════════════════════════
+   LEARNING OUTCOMES
+══════════════════════════════════════════ */
+#outcomes {
+  background: var(--crimson-lt);
+  border-top: 3px solid var(--ink);
+  max-width: 780px;
+  margin: 44px auto 0;
+  padding: 26px 32px;
+  border-radius: 0 0 var(--r-md) var(--r-md);
+}
+#outcomes h2 {
+  font-family: var(--font-body);
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--crimson);
+  margin-bottom: 16px;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+}
+#outcomes ul { list-style: none; display: grid; gap: 9px; }
+#outcomes li {
+  display: flex;
+  gap: 12px;
+  font-size: .92rem;
+  color: var(--ink-md);
+  align-items: flex-start;
+  line-height: 1.55;
+}
+#outcomes li::before {
+  content: '↗';
+  color: var(--ink);
+  font-size: .85rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+/* ══════════════════════════════════════════
+   MAIN CONTAINER
+══════════════════════════════════════════ */
+#main {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+/* ══════════════════════════════════════════
+   PROGRESS DISPLAY
+   Pure CSS sibling selectors from hidden checkboxes
+══════════════════════════════════════════ */
+.progress-display {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--sh-sm);
+}
+.pd-label {
+  font-size: .72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--ink-lt);
+  margin-bottom: 11px;
+}
+.progress-steps {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ps-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--cream);
+  font-size: .8rem;
+  color: var(--ink-lt);
+  font-weight: 500;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.ps-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--parchment-dk);
+  flex-shrink: 0;
+  transition: background .2s;
+}
+
+/* Static progress pills — no checkbox dependency */
+
+/* ══════════════════════════════════════════
+   CHECKLIST DOWNLOAD BAR
+══════════════════════════════════════════ */
+.checklist-bar {
+  background: var(--parchment);
+  border: 1px solid var(--parchment-dk);
+  border-radius: var(--r-md);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.checklist-bar p { font-size: .88rem; color: var(--ink-md); margin: 0; }
+.checklist-bar strong { color: var(--ink); }
+.dl-btn {
+  padding: 8px 17px;
+  background: var(--crimson);
+  color: var(--white);
+  border-radius: var(--r-sm);
+  font-family: var(--font-body);
+  font-size: .84rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background .18s;
+  display: inline-block;
+}
+.dl-btn:hover { background: var(--crimson-md); }
+
+/* ══════════════════════════════════════════
+   ACCORDION SECTIONS — <details>/<summary>
+   No JS. Open/close is native HTML behaviour.
+   Signature: crimson left-thread on open state.
+══════════════════════════════════════════ */
+.module-section {
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--white);
+  box-shadow: var(--sh-sm);
+  overflow: hidden;
+  transition: box-shadow .18s;
+  /* Signature thread: a left-side accent that appears on open */
+  border-left: 3px solid transparent;
+}
+.module-section[open] {
+  box-shadow: var(--sh-md);
+  border-left-color: var(--crimson);
+}
+
+
+
+.module-section > summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px;
+  cursor: pointer;
+  list-style: none;
+  transition: background .12s;
+}
+.module-section > summary::-webkit-details-marker { display: none; }
+.module-section > summary::marker { display: none; }
+.module-section > summary:hover { background: var(--parchment); }
+.module-section > summary:focus-visible {
+  outline: 3px solid var(--crimson);
+  outline-offset: -3px;
+}
+
+/* Section number badge */
+.sec-num {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--parchment-dk);
+  color: var(--ink-lt);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background .2s, color .2s;
+}
+.module-section[open] .sec-num {
+  background: var(--crimson);
+  color: var(--white);
+}
+
+
+.sec-title-wrap { flex: 1; min-width: 0; }
+.sec-title-wrap h2 {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.sec-subtitle {
+  font-size: .78rem;
+  color: var(--ink-lt);
+  margin-top: 2px;
+  font-weight: 400;
+}
+
+/* Done badge — hidden (no checkbox state available in Blackboard) */
+.done-badge { display: none; }
+
+/* Chevron */
+.chevron {
+  width: 18px; height: 18px;
+  color: var(--ink-lt);
+  flex-shrink: 0;
+  transition: transform .25s;
+}
+.module-section[open] .chevron { transform: rotate(180deg); }
+
+/* Body */
+.sec-body {
+  padding: 4px 26px 32px;
+  border-top: 1px solid var(--parchment-dk);
+}
+
+/* ══════════════════════════════════════════
+   CONTENT TYPOGRAPHY
+══════════════════════════════════════════ */
+.sec-body h3 {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--crimson);
+  margin: 30px 0 10px;
+  letter-spacing: -.01em;
+}
+.sec-body h4 {
+  font-size: .78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: var(--ink-lt);
+  margin: 22px 0 7px;
+}
+.sec-body p { color: var(--ink-md); margin-bottom: 12px; font-size: .96rem; }
+.sec-body ul, .sec-body ol {
+  padding-left: 18px;
+  color: var(--ink-md);
+  margin-bottom: 12px;
+  display: grid;
+  gap: 5px;
+  font-size: .94rem;
+}
+.sec-body a { color: var(--crimson-md); text-underline-offset: 3px; }
+.sec-body a:hover { color: var(--slate); }
+.sec-body em { font-style: italic; }
+
+/* ══════════════════════════════════════════
+   INFO / CALLOUT CARDS
+══════════════════════════════════════════ */
+.info-card {
+  background: var(--parchment);
+  border-radius: var(--r-md);
+  padding: 16px 19px;
+  margin: 14px 0;
+  border: 1px solid var(--parchment-dk);
+}
+.info-card.crimson {
+  background: var(--crimson-lt);
+  border-color: rgba(167,29,42,.2);
+}
+.info-card.ink {
+  background: var(--slate-lt);
+  border-color: rgba(34,31,32,.2);
+}
+.info-card.slate {
+  background: var(--slate-lt);
+  border-color: rgba(201,123,75,.2);
+}
+.info-card.green {
+  background: var(--sem-green-lt);
+  border-color: rgba(90,122,78,.25);
+}
+.info-card > strong:first-child {
+  display: block;
+  font-size: .74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--crimson-md);
+  margin-bottom: 6px;
+}
+.info-card.crimson > strong:first-child { color: var(--crimson); }
+.info-card.ink > strong:first-child { color: var(--ink); }
+.info-card.slate > strong:first-child { color: var(--slate); }
+.info-card.green > strong:first-child { color: var(--sem-green); }
+.info-card p { font-size: .91rem; margin: 0; color: var(--ink-md); }
+.info-card a { color: var(--crimson-md); }
+.info-card a:hover { color: var(--crimson); }
+
+/* motivation-grid, cycle-diagram — replaced by inline SVGs */
+
+/* three-col — replaced by inline SVG */
+
+/* ══════════════════════════════════════════
+   TOOL PAIR
+══════════════════════════════════════════ */
+.tool-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0;
+}
+@media (max-width: 540px) { .tool-pair { grid-template-columns: 1fr; } }
+
+.tool-card {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 15px;
+}
+.tool-label {
+  font-size: .70rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--ink-lt);
+  margin-bottom: 4px;
+}
+.tool-card h4 {
+  font-size: .96rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 5px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--font-body);
+}
+.tool-card p { font-size: .85rem; margin: 0; color: var(--ink-md); }
+
+/* ══════════════════════════════════════════
+   STRATEGY TABLE
+══════════════════════════════════════════ */
+.strategy-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: .87rem; }
+.strategy-table th {
+  background: var(--crimson);
+  color: var(--white);
+  padding: 9px 12px;
+  text-align: left;
+  font-weight: 500;
+  font-size: .76rem;
+  letter-spacing: .04em;
+  font-family: var(--font-body);
+}
+.strategy-table th:first-child { border-radius: var(--r-sm) 0 0 0; }
+.strategy-table th:last-child  { border-radius: 0 var(--r-sm) 0 0; }
+.strategy-table td {
+  padding: 9px 12px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-md);
+  line-height: 1.5;
+}
+.strategy-table tr:last-child td { border-bottom: none; }
+.strategy-table tr:nth-child(even) td { background: var(--parchment); }
+.strategy-table td:first-child { font-weight: 600; color: var(--ink); }
+
+/* writing-cycle — replaced by inline SVG */
+
+/* ══════════════════════════════════════════
+   DIVIDER
+══════════════════════════════════════════ */
+.content-divider {
+  border: none;
+  border-top: 1px solid var(--parchment-dk);
+  margin: 24px 0;
+}
+
+/* ══════════════════════════════════════════
+   REFLECTION BLOCK
+══════════════════════════════════════════ */
+.reflection-block {
+  margin-top: 30px;
+  background: var(--crimson-dk);
+  border-radius: var(--r-md);
+  padding: 22px 24px;
+  color: var(--white);
+}
+.ref-eyebrow {
+  font-size: .70rem;
+  font-weight: 600;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+.reflection-block h3 {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white) !important;
+  margin: 0 0 10px !important;
+  letter-spacing: -.01em;
+}
+.reflection-block p {
+  font-size: .88rem;
+  color: rgba(255,255,255,.70) !important;
+  margin-bottom: 13px;
+}
+.reflection-block textarea {
+  width: 100%;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: var(--r-sm);
+  padding: 12px;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: .88rem;
+  line-height: 1.6;
+  resize: vertical;
+  min-height: 88px;
+}
+.reflection-block textarea::placeholder { color: rgba(255,255,255,.30); }
+.reflection-block textarea:focus {
+  outline: none;
+  border-color: var(--white);
+  background: rgba(255,255,255,.12);
+}
+
+/* ══════════════════════════════════════════
+   SECTION END NOTE (replaces checkbox done-label)
+══════════════════════════════════════════ */
+.section-end-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 20px;
+  background: rgba(255,255,255,.14);
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,.32);
+  border-radius: var(--r-sm);
+  font-size: .86rem;
+  font-weight: 500;
+}
+
+/* ══════════════════════════════════════════
+   COMPLETION BANNER — always visible
+══════════════════════════════════════════ */
+.completion-banner {
+  display: block;
+  background: linear-gradient(135deg, var(--crimson-dk) 0%, var(--crimson) 100%);
+  color: white;
+  text-align: center;
+  padding: 36px 24px;
+  border-radius: var(--r-lg);
+  margin-top: 26px;
+}
+.completion-banner h2 {
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: -.02em;
+}
+.completion-banner p { color: rgba(255,255,255,.85); margin-bottom: 18px; }
+.support-links {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.support-link {
+  padding: 8px 15px;
+  background: rgba(255,255,255,.16);
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: var(--r-sm);
+  color: white;
+  text-decoration: none;
+  font-size: .84rem;
+  font-weight: 500;
+  transition: background .15s;
+}
+.support-link:hover { background: rgba(255,255,255,.26); }
+
+/* ══════════════════════════════════════════
+   REPORT GENERATOR
+══════════════════════════════════════════ */
+.report-block {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 24px 26px;
+  margin-top: 26px;
+  text-align: center;
+}
+.report-block h3 {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--crimson);
+  margin-bottom: 8px;
+}
+.report-block p {
+  font-size: .88rem;
+  color: var(--ink-md);
+  max-width: 480px;
+  margin: 0 auto 16px;
+  line-height: 1.6;
+}
+.report-name-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.report-name-row input {
+  font-family: var(--font-body);
+  font-size: .88rem;
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  width: 260px;
+  max-width: 100%;
+  color: var(--ink);
+  background: white;
+}
+.report-name-row input:focus { outline: none; border-color: var(--crimson-md); }
+.report-btn {
+  display: inline-block;
+  background: var(--crimson);
+  color: white;
+  border: none;
+  padding: 12px 26px;
+  border-radius: var(--r-sm);
+  font-family: var(--font-body);
+  font-size: .92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s;
+}
+.report-btn:hover { background: var(--crimson-md); }
+.report-note {
+  font-size: .76rem;
+  color: var(--ink-lt);
+  margin-top: 12px;
+  margin-bottom: 0 !important;
+}
+
+/* ─── Misc ─── */
+.ref-note { font-size: .74rem; color: var(--ink-lt); font-style: italic; margin-top: 6px; }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<header id="hero">
+  <p class="hero-eyebrow">Western Sydney University · School of Psychology</p>
+  <h1>Being Prepared for Uni<em>A Self-Guided Study Skills Module</em></h1>
+  <p class="hero-sub">Work through each section at your own pace. Reflect, make notes, and mark each section complete when you're ready to move on.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">⏱ ~30 min</span>
+    <span class="hero-tag">4 sections + reflections</span>
+    <span class="hero-tag">Downloadable checklist</span>
+  </div>
+</header>
+
+<!-- ══ OUTCOMES ══ -->
+<div id="outcomes">
+  <h2>By the end of this module, you will be able to:</h2>
+  <ul>
+    <li>Identify the motivations that drive your study and use them to set meaningful goals</li>
+    <li>Explain what self-regulated learning is and apply its plan–monitor–evaluate cycle</li>
+    <li>Navigate key university systems, resources, and support services confidently</li>
+    <li>Use evidence-based strategies for note-taking, reading, and understanding assessments</li>
+    <li>Search academic literature and manage references effectively</li>
+    <li>Approach academic writing as an iterative, improvable process</li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     MAIN — all checkboxes MUST be direct siblings of
+     .progress-display, each details.sec-N, and .completion-banner
+     for CSS sibling selectors to work.
+══════════════════════════════════════════════════════════ -->
+<main id="main">
+
+  <!-- Static section overview -->
+  <div class="progress-display">
+    <div class="pd-label">This module covers</div>
+    <div class="progress-steps">
+      <div class="ps-item"><div class="ps-dot"></div>1 · Motivation &amp; SRL</div>
+      <div class="ps-item"><div class="ps-dot"></div>2 · Setting up for success</div>
+      <div class="ps-item"><div class="ps-dot"></div>3 · Notes &amp; Assessments</div>
+      <div class="ps-item"><div class="ps-dot"></div>4 · Research &amp; Writing</div>
+    </div>
+  </div>
+
+  <!-- Checklist bar -->
+  <div class="checklist-bar">
+    <p><strong>Self-Regulated Learning Checklist</strong> — download as a PDF, print it, and keep it on hand throughout your studies.</p>
+    <a class="dl-btn" href="SRL_Checklist_WSU.pdf" download="SRL_Checklist_WSU.pdf">↓ Download PDF Checklist</a>
+  </div>
+
+  <!-- ════════════ SECTION 1 ════════════ -->
+  <details class="module-section sec-0" open>
+    <summary>
+      <div class="sec-num">1</div>
+      <div class="sec-title-wrap">
+        <h2>Why You're Here: Motivation &amp; Self-Regulated Learning</h2>
+        <div class="sec-subtitle">Understanding what drives you — and how to harness it</div>
+      </div>
+      <span class="done-badge">Done ✓</span>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="sec-body">
+
+      <h3>Why does motivation matter?</h3>
+      <p>Motivations are the social, emotional, cognitive, and environmental forces that drive our behaviour. As you begin your studies, it's worth asking yourself: <em>why am I here?</em> — not as an abstract question, but as a practical tool. When things get difficult (and they will), having a clear sense of your "why" gives you something concrete to return to.</p>
+      <p>Motivations are rarely one-dimensional. You might be driven by several different forces at once — and that's completely normal. What matters is recognising which ones are most powerful for you.</p>
+
+      <h4>Types of motivation</h4>
+
+      <svg viewBox="0 0 660 310" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:660px;display:block;margin:14px auto;" role="img" aria-label="Four types of motivation: intrinsic, extrinsic, social and cultural, emotional">
+        <!-- Quadrant fills -->
+        <rect x="10" y="10" width="308" height="135" rx="8" fill="#E7EFE3"/>
+        <rect x="342" y="10" width="308" height="135" rx="8" fill="#F5E7E7"/>
+        <rect x="10" y="165" width="308" height="135" rx="8" fill="#EEECEB"/>
+        <rect x="342" y="165" width="308" height="135" rx="8" fill="#E6ECF2"/>
+        <!-- Labels -->
+        <text x="24" y="36" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="11" font-weight="700" fill="#5A7A4E">INTRINSIC</text>
+        <text x="356" y="36" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="11" font-weight="700" fill="#A85252">EXTRINSIC</text>
+        <text x="24" y="191" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="11" font-weight="700" fill="#221F20">SOCIAL &amp; CULTURAL</text>
+        <text x="356" y="191" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="11" font-weight="700" fill="#4C6E8C">EMOTIONAL</text>
+        <!-- Body text — intrinsic -->
+        <text x="24" y="56" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10" fill="#4A4547">Genuine curiosity, personal interest,</text>
+        <text x="24" y="70" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10" fill="#4A4547">or the satisfaction of learning itself.</text>
+        <text x="24" y="91" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10" fill="#5A7A4E" font-style="italic">Most sustaining over the long term.</text>
+        <!-- Body text — extrinsic -->
+        <text x="356" y="56" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10" fill="#4A4547">Outcomes outside learning itself —</text>
+        <text x="356" y="70" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10" fill="#4A4547">grades, career goals, qualifications.</text>
+        <text x="356" y="91" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10" fill="#A85252" font-style="italic">Powerful when goals feel achievable.</text>
+        <!-- Body text — social -->
+        <text x="24" y="211" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10" fill="#4A4547">Family expectations, community values,</text>
+        <text x="24" y="225" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10" fill="#4A4547">desire to contribute to others.</text>
+        <text x="24" y="246" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10" fill="#221F20" font-style="italic">Common in students drawn to helping</text>
+        <text x="24" y="259" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10" fill="#221F20" font-style="italic">professions.</text>
+        <!-- Body text — emotional -->
+        <text x="356" y="211" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10" fill="#4A4547">Fear of failure, impostor syndrome,</text>
+        <text x="356" y="225" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10" fill="#4A4547">anxiety about belonging at university.</text>
+        <text x="356" y="246" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10" fill="#4C6E8C" font-style="italic">Real forces — worth naming honestly.</text>
+        <!-- Central note -->
+        <text x="330" y="155" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9.5" fill="#7A7577" font-style="italic">Most students experience a mix — no single type is "correct"</text>
+      </svg>
+
+      <hr class="content-divider">
+
+      <h3>What is self-regulated learning?</h3>
+      <p>Self-regulated learning simply means that <em>you</em> are in the driver's seat of your own learning. Rather than waiting to be told exactly what to do, you actively plan, monitor, and evaluate your own progress. These are learnable skills — not personality traits you either have or don't.</p>
+      <p>The core cycle has three phases that feed into each other continuously:</p>
+
+      <!-- SRL Cycle SVG -->
+      <svg viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;display:block;margin:18px auto;" role="img" aria-label="Self-regulated learning cycle: Plan, Monitor, Evaluate">
+        <!-- Background cards -->
+        <rect x="10" y="30" width="190" height="160" rx="10" fill="#F8E8E9"/>
+        <rect x="245" y="30" width="190" height="160" rx="10" fill="#EEECEB"/>
+        <rect x="480" y="30" width="190" height="160" rx="10" fill="#E7EFE3"/>
+        <!-- Labels -->
+        <text x="105" y="68" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="13" font-weight="700" fill="#A71D2A">PLAN</text>
+        <text x="340" y="68" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="13" font-weight="700" fill="#5B5457">MONITOR</text>
+        <text x="575" y="68" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="13" font-weight="700" fill="#5A7A4E">EVALUATE</text>
+        <!-- Forethought phase -->
+        <text x="105" y="94" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10" fill="#C22F3D" font-style="italic">(Forethought)</text>
+        <text x="105" y="116" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10.5" fill="#4A4547">Set goals &amp; choose</text>
+        <text x="105" y="131" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10.5" fill="#4A4547">strategies before</text>
+        <text x="105" y="146" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10.5" fill="#4A4547">starting a task</text>
+        <!-- Performance phase -->
+        <text x="340" y="94" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10" fill="#5B5457" font-style="italic">(Performance)</text>
+        <text x="340" y="116" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10.5" fill="#4A4547">Check understanding</text>
+        <text x="340" y="131" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10.5" fill="#4A4547">as you go — does</text>
+        <text x="340" y="146" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10.5" fill="#4A4547">this make sense?</text>
+        <!-- Self-reflection phase -->
+        <text x="575" y="94" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10" fill="#5A7A4E" font-style="italic">(Self-reflection)</text>
+        <text x="575" y="116" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10.5" fill="#4A4547">Assess what worked,</text>
+        <text x="575" y="131" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10.5" fill="#4A4547">what didn't, &amp; what</text>
+        <text x="575" y="146" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10.5" fill="#4A4547">you'd do differently</text>
+        <!-- Forward arrows -->
+        <path d="M202 110 L243 110" stroke="#A71D2A" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+        <path d="M437 110 L478 110" stroke="#A71D2A" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+        <!-- Return arrow (curved, bottom) -->
+        <path d="M575 192 Q575 210 340 210 Q105 210 105 192" stroke="#A71D2A" stroke-width="1.5" fill="none" stroke-dasharray="5 3" marker-end="url(#arr-sm)"/>
+        <text x="340" y="220" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9" fill="#7A7577">cycle continues</text>
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#A71D2A"/></marker>
+          <marker id="arr-sm" markerWidth="6" markerHeight="6" refX="5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L6,2.5 z" fill="#A71D2A"/></marker>
+        </defs>
+      </svg>
+
+      <!-- Zimmerman & Moylan phase model (adapted from Panadero 2017) -->
+      <p style="margin-top:22px;">The core cycle is drawn from a more detailed model by Zimmerman &amp; Moylan (2009). Here's how the three phases break down in practice:</p>
+
+      <svg viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;display:block;margin:16px auto 4px;" role="img" aria-label="Zimmerman and Moylan self-regulated learning phase model">
+        <!-- Top: Performance box -->
+        <rect x="215" y="10" width="250" height="120" rx="8" fill="white" stroke="#D8D5D4" stroke-width="1.5"/>
+        <rect x="215" y="10" width="250" height="28" rx="8" fill="#A85252"/>
+        <rect x="215" y="30" width="250" height="8" fill="#A85252"/>
+        <text x="340" y="28" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="11" font-weight="700" fill="white">PERFORMANCE PHASE</text>
+        <text x="250" y="54" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9.5" font-weight="600" fill="#A85252">Self-Control</text>
+        <text x="250" y="67" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9" fill="#4A4547">Task strategies · Self-instruction</text>
+        <text x="250" y="79" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9" fill="#4A4547">Time management · Help-seeking</text>
+        <text x="250" y="96" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9.5" font-weight="600" fill="#A85252">Self-Observation</text>
+        <text x="250" y="109" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9" fill="#4A4547">Metacognitive monitoring · Self-recording</text>
+        <!-- Bottom-left: Forethought box -->
+        <rect x="10" y="185" width="250" height="140" rx="8" fill="white" stroke="#D8D5D4" stroke-width="1.5"/>
+        <rect x="10" y="185" width="250" height="28" rx="8" fill="#5A7A4E"/>
+        <rect x="10" y="205" width="250" height="8" fill="#5A7A4E"/>
+        <text x="135" y="203" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="11" font-weight="700" fill="white">FORETHOUGHT PHASE</text>
+        <text x="30" y="228" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9.5" font-weight="600" fill="#5A7A4E">Task Analysis</text>
+        <text x="30" y="241" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9" fill="#4A4547">Goal setting · Strategic planning</text>
+        <text x="30" y="259" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9.5" font-weight="600" fill="#5A7A4E">Self-Motivation Beliefs</text>
+        <text x="30" y="272" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9" fill="#4A4547">Self-efficacy · Outcome expectations</text>
+        <text x="30" y="284" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9" fill="#4A4547">Task interest/value · Goal orientation</text>
+        <!-- Bottom-right: Self-reflection box -->
+        <rect x="420" y="185" width="250" height="140" rx="8" fill="white" stroke="#D8D5D4" stroke-width="1.5"/>
+        <rect x="420" y="185" width="250" height="28" rx="8" fill="#4C6E8C"/>
+        <rect x="420" y="205" width="250" height="8" fill="#4C6E8C"/>
+        <text x="545" y="203" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="11" font-weight="700" fill="white">SELF-REFLECTION PHASE</text>
+        <text x="440" y="228" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9.5" font-weight="600" fill="#4C6E8C">Self-Judgment</text>
+        <text x="440" y="241" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9" fill="#4A4547">Self-evaluation · Causal attribution</text>
+        <text x="440" y="259" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9.5" font-weight="600" fill="#4C6E8C">Self-Reaction</text>
+        <text x="440" y="272" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9" fill="#4A4547">Self-satisfaction/affect</text>
+        <text x="440" y="284" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9" fill="#4A4547">Adaptive/defensive responses</text>
+        <!-- Arrows -->
+        <!-- Top-left down to Forethought -->
+        <path d="M215 130 L215 165 L135 165 L135 183" stroke="#5A7A4E" stroke-width="2" fill="none" marker-end="url(#arr2)"/>
+        <!-- Top-right down to Self-reflection -->
+        <path d="M465 130 L465 165 L545 165 L545 183" stroke="#4C6E8C" stroke-width="2" fill="none" marker-end="url(#arr3)"/>
+        <!-- Forethought up-right to Performance -->
+        <path d="M260 215 Q340 150 215 130" stroke="#5A7A4E" stroke-width="1.5" fill="none" stroke-dasharray="0" marker-end="url(#arr2)" opacity=".4"/>
+        <!-- Self-reflection up-left to Performance -->
+        <path d="M420 215 Q340 150 465 130" stroke="#4C6E8C" stroke-width="1.5" fill="none" marker-end="url(#arr3)" opacity=".4"/>
+        <!-- Forethought right to Self-reflection (bottom) -->
+        <path d="M262 270 L418 270" stroke="#7A7577" stroke-width="1.5" fill="none" stroke-dasharray="5 3" marker-end="url(#arr4)"/>
+        <defs>
+          <marker id="arr2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#5A7A4E"/></marker>
+          <marker id="arr3" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#4C6E8C"/></marker>
+          <marker id="arr4" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#7A7577"/></marker>
+        </defs>
+      </svg>
+      <p class="ref-note" style="text-align:center;">Adapted from Zimmerman &amp; Moylan (2009), as presented in Panadero (2017).</p>
+
+      <div class="info-card">
+        <strong>Quick self-check</strong>
+        <p>When you read for class, do you make up questions to help focus? When something is hard, do you try a different approach? Do you have strategies for managing competing demands on your time? If not — this module is a good place to start building them.</p>
+      </div>
+
+      <p class="ref-note">Framework drawn from Panadero (2017) and Zimmerman &amp; Moylan (2009); practical strategies from Hartman (2001).</p>
+
+      <div class="reflection-block">
+        <div class="ref-eyebrow">Reflection prompt · Section 1</div>
+        <h3>What's driving you?</h3>
+        <p>What are your main motivations for being at university right now? Are any of them in tension with each other? When the going gets tough, what do you think will keep you going?</p>
+        <textarea placeholder="Write your thoughts here — this is for your eyes only." rows="4"></textarea>
+        <div class="section-end-note">↓ Continue to the next section when you're ready</div>
+      </div>
+
+    </div>
+  </details>
+
+  <!-- ════════════ SECTION 2 ════════════ -->
+  <details class="module-section sec-1">
+    <summary>
+      <div class="sec-num">2</div>
+      <div class="sec-title-wrap">
+        <h2>Setting Yourself Up for Success</h2>
+        <div class="sec-subtitle">Navigating university systems, planning your time, and finding support</div>
+      </div>
+      <span class="done-badge">Done ✓</span>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="sec-body">
+
+      <h3>A new system, new responsibilities</h3>
+      <p>University is a significant shift from secondary education. You are now primarily responsible for your own learning — the structure is different, the pace is different, and the volume of information can feel overwhelming at first. That's normal. What helps is understanding the system you're working within.</p>
+
+      <svg viewBox="0 0 660 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:660px;display:block;margin:14px auto;" role="img" aria-label="Three practical steps: Navigate systems, Engage with Learning Guides, Build your study plan">
+        <!-- Step boxes -->
+        <rect x="10" y="10" width="194" height="140" rx="8" fill="#F8E8E9"/>
+        <rect x="233" y="10" width="194" height="140" rx="8" fill="#E7EFE3"/>
+        <rect x="456" y="10" width="194" height="140" rx="8" fill="#EEECEB"/>
+        <!-- Step numbers -->
+        <text x="30" y="46" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="28" font-weight="700" fill="#A71D2A" opacity=".18">01</text>
+        <text x="253" y="46" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="28" font-weight="700" fill="#5A7A4E" opacity=".22">02</text>
+        <text x="476" y="46" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="28" font-weight="700" fill="#221F20" opacity=".22">03</text>
+        <!-- Titles -->
+        <text x="30" y="62" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="11" font-weight="700" fill="#A71D2A">Navigate systems</text>
+        <text x="253" y="62" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="11" font-weight="700" fill="#5A7A4E">Learning Guides</text>
+        <text x="476" y="62" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="11" font-weight="700" fill="#221F20">Study planning</text>
+        <!-- Content -->
+        <text x="30" y="82" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9.5" fill="#4A4547">· University Handbook</text>
+        <text x="30" y="96" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9.5" fill="#4A4547">· Degree Works</text>
+        <text x="30" y="110" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9.5" fill="#4A4547">· vUWS (your subject hub)</text>
+        <text x="253" y="82" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9.5" fill="#4A4547">· Library resources &amp; vUWS</text>
+        <text x="253" y="96" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9.5" fill="#4A4547">· Assessment schedule</text>
+        <text x="253" y="110" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9.5" fill="#4A4547">· Teaching expectations</text>
+        <text x="476" y="82" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9.5" fill="#4A4547">· Map all due dates early</text>
+        <text x="476" y="96" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9.5" fill="#4A4547">· Build a weekly schedule</text>
+        <text x="476" y="110" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9.5" fill="#4A4547">· Identify clashes in advance</text>
+        <!-- Connecting arrows -->
+        <path d="M206 80 L231 80" stroke="#7A7577" stroke-width="1.5" fill="none" marker-end="url(#sa)"/>
+        <path d="M429 80 L454 80" stroke="#7A7577" stroke-width="1.5" fill="none" marker-end="url(#sa)"/>
+        <defs><marker id="sa" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#7A7577"/></marker></defs>
+      </svg>
+
+      <h3>What university expects from you</h3>
+      <div class="info-card crimson">
+        <strong>Your responsibilities</strong>
+        <p>Managing your own study time, staying self-paced, tracking your progress, and actively seeking out the resources and help you need.</p>
+      </div>
+      <div class="info-card">
+        <strong>Mutual responsibility</strong>
+        <p>Your lecturers and the university commit to clear communication, professionalism, and supporting your active participation in the learning process.</p>
+      </div>
+      <div class="info-card green">
+        <strong>Good communication</strong>
+        <p>Listen actively, ask questions, and think carefully about your written communication — especially in emails to staff and in your assessment submissions.</p>
+      </div>
+
+      <hr class="content-divider">
+
+      <h3>Where and how to seek help</h3>
+      <p>One of the most common mistakes new students make is waiting too long to ask for help. University support exists precisely for moments when you're stuck — academically, personally, or administratively. Use it early, not as a last resort.</p>
+
+      <div class="tool-pair">
+        <div class="tool-card">
+          <div class="tool-label">Central services</div>
+          <h4>Student Support Hub (SSH)</h4>
+          <p>Counselling, disability support, welfare services, and the Library Study Smart programme. All accessible via the links below.</p>
+        </div>
+        <div class="tool-card">
+          <div class="tool-label">School-level support</div>
+          <h4>Psychology contacts</h4>
+          <p>General: <strong>psychology@westernsydney.edu.au</strong><br>Academic advice: <strong>psychology-UG-ACA@westernsydney.edu.au</strong><br><small>(Follow the auto-reply instructions carefully.)</small></p>
+        </div>
+      </div>
+
+      <div class="info-card ink">
+        <strong>Key support links</strong>
+        <p>
+          <a href="https://www.westernsydney.edu.au/currentstudents/current_students/services_and_facilities" target="_blank">Student Services &amp; Facilities</a> ·
+          <a href="https://library.westernsydney.edu.au/main/resources/research-skills/study-smart" target="_blank">Library Study Smart</a> ·
+          <a href="https://www.westernsydney.edu.au/currentstudents/current_students/forms" target="_blank">Student Forms</a> ·
+          <a href="https://www.westernsydney.edu.au/currentstudents/current_students/academic_standing/disruption_to_studies" target="_blank">Disruption to Studies</a>
+        </p>
+      </div>
+
+      <h3>Practical steps to take right now</h3>
+      <ul>
+        <li>Access your Learning Guide for each subject — it contains everything you need to know about what's expected</li>
+        <li>Map all your assessment due dates into one place (calendar, planner, or spreadsheet)</li>
+        <li>Identify any heavy periods or clashes and plan around them now, not when they arrive</li>
+        <li>Explore Degree Works to understand your academic pathway</li>
+        <li>Set intentional limits on phone and social media use during study time</li>
+      </ul>
+
+      <div class="reflection-block">
+        <div class="ref-eyebrow">Reflection prompt · Section 2</div>
+        <h3>Where are the gaps?</h3>
+        <p>Which of the systems and supports above have you already explored? Which are unfamiliar? Is there anything you've been putting off — like building a study schedule, or knowing who to contact if things go wrong?</p>
+        <textarea placeholder="Write your thoughts here — this is for your eyes only." rows="4"></textarea>
+        <div class="section-end-note">↓ Continue to the next section when you're ready</div>
+      </div>
+
+    </div>
+  </details>
+
+  <!-- ════════════ SECTION 3 ════════════ -->
+  <details class="module-section sec-2">
+    <summary>
+      <div class="sec-num">3</div>
+      <div class="sec-title-wrap">
+        <h2>Building Momentum: Notes, Reading &amp; Assessments</h2>
+        <div class="sec-subtitle">Evidence-based strategies for understanding content and approaching assessments</div>
+      </div>
+      <span class="done-badge">Done ✓</span>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="sec-body">
+
+      <h3>Effective note-taking</h3>
+      <p>Note-taking is not transcription. The goal is to process information, not record it verbatim. Good notes help you identify what you understand, what you don't, and what connections exist across different ideas. They become your primary revision material — so quality matters more than quantity.</p>
+
+      <div class="info-card">
+        <strong>What makes notes effective?</strong>
+        <p>Use your own words wherever possible. Leave space to add connections later. Mark anything you don't understand with a question and follow it up before the next class. Organise notes by concept, not just chronologically from the lecture.</p>
+      </div>
+
+      <hr class="content-divider">
+
+      <h3>Reading strategies (metacognitive)</h3>
+      <p>The following strategies from Hartman (2001) improve how you process academic reading — and they apply equally to lecture content and workshop materials.</p>
+
+      <table class="strategy-table">
+        <thead>
+          <tr>
+            <th>Strategy</th>
+            <th>How to use it</th>
+            <th>When to use it</th>
+            <th>Why it works</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Skim</td>
+            <td>Scan headings, highlighted words, previews, and summaries</td>
+            <td>Before reading a new or extended text</td>
+            <td>Builds a conceptual map before you dive in; focuses attention</td>
+          </tr>
+          <tr>
+            <td>Slow Down</td>
+            <td>Stop, re-read, and actively think about the information</td>
+            <td>When something is especially important or complex</td>
+            <td>Prevents the "I read it but retained nothing" problem</td>
+          </tr>
+          <tr>
+            <td>Activate Prior Knowledge</td>
+            <td>Before reading, ask: what do I already know? What don't I know?</td>
+            <td>Before any unfamiliar topic or task</td>
+            <td>New information sticks better when it connects to existing knowledge</td>
+          </tr>
+          <tr>
+            <td>Mental Integration</td>
+            <td>Relate main ideas to each other; construct a theme or conclusion</td>
+            <td>When learning complex material requiring deep understanding</td>
+            <td>Reduces memory load; promotes genuine comprehension over surface recall</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <hr class="content-divider">
+
+      <h3>Analysing your assessments</h3>
+      <p>One of the most common reasons students underperform is not reading assessment information carefully enough. Every assessment comes with multiple sources — use them all.</p>
+      <ul>
+        <li><strong>Learning Guide:</strong> the official specification of what is expected</li>
+        <li><strong>vUWS site:</strong> may contain additional guidance, examples, or resources from your lecturer</li>
+        <li><strong>Marking rubric:</strong> the most direct statement of how your work will be evaluated</li>
+        <li><strong>Peers:</strong> discussing your understanding of an assessment (not answers) is legitimate and useful</li>
+        <li><strong>Your tutor or subject coordinator:</strong> if in doubt, ask — before it's due</li>
+      </ul>
+
+      <h3>How to read a marking rubric</h3>
+      <p>Rubrics take some experience to decode. The key is not to read every cell equally — there's a method:</p>
+
+      <div class="info-card">
+        <strong>Step 1: Find the highest-weighted criteria</strong>
+        <p>If "critical evaluation" is worth 40% and "formatting" is worth 5%, that tells you where to concentrate your effort. The rubric's weighting is a strategic guide, not just a grading tool.</p>
+      </div>
+      <div class="info-card">
+        <strong>Step 2: Compare the performance levels</strong>
+        <p>Read across each row from the lowest to the highest performance descriptor. Ask: what is <em>added</em> at each level? This reveals precisely what distinguishes a Pass from a Credit, or a Credit from a Distinction.</p>
+      </div>
+
+      <!-- Rubric reading SVG -->
+      <svg viewBox="0 0 660 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:660px;display:block;margin:18px auto 6px;" role="img" aria-label="How to read a marking rubric: identify weighting, then compare performance levels across each row">
+        <!-- Header row -->
+        <rect x="10" y="10" width="130" height="34" rx="4" fill="#5C0F16"/>
+        <rect x="148" y="10" width="118" height="34" rx="4" fill="#5C0F16"/>
+        <rect x="274" y="10" width="118" height="34" rx="4" fill="#5C0F16"/>
+        <rect x="400" y="10" width="118" height="34" rx="4" fill="#5C0F16"/>
+        <rect x="526" y="10" width="124" height="34" rx="4" fill="#5C0F16"/>
+        <text x="75" y="31" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10" font-weight="600" fill="white">Criterion</text>
+        <text x="207" y="25" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9" font-weight="600" fill="white">Fail</text>
+        <text x="333" y="25" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9" font-weight="600" fill="white">Pass</text>
+        <text x="459" y="25" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9" font-weight="600" fill="white">Credit</text>
+        <text x="588" y="25" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9" font-weight="600" fill="white">Distinction+</text>
+        <!-- Row 1 — high weight -->
+        <rect x="10" y="52" width="130" height="52" rx="4" fill="#F8E8E9" stroke="#E9B9BE" stroke-width="1"/>
+        <rect x="148" y="52" width="118" height="52" rx="4" fill="#FDFBFA" stroke="#D8D5D4" stroke-width="1"/>
+        <rect x="274" y="52" width="118" height="52" rx="4" fill="#FDFBFA" stroke="#D8D5D4" stroke-width="1"/>
+        <rect x="400" y="52" width="118" height="52" rx="4" fill="#FDFBFA" stroke="#D8D5D4" stroke-width="1"/>
+        <rect x="526" y="52" width="124" height="52" rx="4" fill="#FDFBFA" stroke="#D8D5D4" stroke-width="1"/>
+        <text x="75" y="72" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9.5" font-weight="700" fill="#A71D2A">Critical Evaluation</text>
+        <text x="75" y="86" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9" fill="#C22F3D" font-weight="600">40%</text>
+        <text x="207" y="72" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="#7A7577">Descriptive only;</text>
+        <text x="207" y="84" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="#7A7577">no analysis</text>
+        <text x="333" y="72" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="#7A7577">Some analysis,</text>
+        <text x="333" y="84" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="#7A7577">limited depth</text>
+        <text x="459" y="72" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="#7A7577">Clear analysis,</text>
+        <text x="459" y="84" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="#7A7577">some critique</text>
+        <text x="588" y="72" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="#7A7577">Insightful critique,</text>
+        <text x="588" y="84" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="#7A7577">well-supported</text>
+        <!-- Row 2 — medium weight -->
+        <rect x="10" y="112" width="130" height="52" rx="4" fill="#F2F0EF" stroke="#D8D5D4" stroke-width="1"/>
+        <rect x="148" y="112" width="118" height="52" rx="4" fill="#FDFBFA" stroke="#D8D5D4" stroke-width="1"/>
+        <rect x="274" y="112" width="118" height="52" rx="4" fill="#FDFBFA" stroke="#D8D5D4" stroke-width="1"/>
+        <rect x="400" y="112" width="118" height="52" rx="4" fill="#FDFBFA" stroke="#D8D5D4" stroke-width="1"/>
+        <rect x="526" y="112" width="124" height="52" rx="4" fill="#FDFBFA" stroke="#D8D5D4" stroke-width="1"/>
+        <text x="75" y="132" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9.5" font-weight="700" fill="#4A4547">Use of Evidence</text>
+        <text x="75" y="146" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9" fill="#7A7577" font-weight="600">30%</text>
+        <text x="207" y="132" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="#7A7577">Few or no</text>
+        <text x="207" y="144" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="#7A7577">sources cited</text>
+        <text x="333" y="132" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="#7A7577">Sources cited;</text>
+        <text x="333" y="144" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="#7A7577">limited range</text>
+        <text x="459" y="132" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="#7A7577">Good range,</text>
+        <text x="459" y="144" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="#7A7577">integrated well</text>
+        <text x="588" y="132" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="#7A7577">Broad, current,</text>
+        <text x="588" y="144" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="#7A7577">expertly integrated</text>
+        <!-- Row 3 — low weight -->
+        <rect x="10" y="172" width="130" height="52" rx="4" fill="#F2F0EF" stroke="#D8D5D4" stroke-width="1"/>
+        <rect x="148" y="172" width="118" height="52" rx="4" fill="#FDFBFA" stroke="#D8D5D4" stroke-width="1"/>
+        <rect x="274" y="172" width="118" height="52" rx="4" fill="#FDFBFA" stroke="#D8D5D4" stroke-width="1"/>
+        <rect x="400" y="172" width="118" height="52" rx="4" fill="#FDFBFA" stroke="#D8D5D4" stroke-width="1"/>
+        <rect x="526" y="172" width="124" height="52" rx="4" fill="#FDFBFA" stroke="#D8D5D4" stroke-width="1"/>
+        <text x="75" y="192" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9.5" font-weight="700" fill="#4A4547">Formatting &amp; APA</text>
+        <text x="75" y="206" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9" fill="#7A7577" font-weight="600">5%</text>
+        <text x="207" y="192" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="#7A7577">Many errors</text>
+        <text x="333" y="192" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="#7A7577">Some errors</text>
+        <text x="459" y="192" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="#7A7577">Mostly correct</text>
+        <text x="588" y="192" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="#7A7577">Consistent &amp; accurate</text>
+        <!-- Annotation 1: weighting callout on row 1 -->
+        <line x1="10" y1="78" x2="-2" y2="78" stroke="#A71D2A" stroke-width="1.2"/>
+        <!-- Step 1 label -->
+        <rect x="2" y="230" width="200" height="24" rx="4" fill="#F8E8E9"/>
+        <text x="12" y="246" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9" font-weight="700" fill="#A71D2A">① Focus on high-weight criteria first</text>
+        <!-- Step 2 label — sweep arrow across row 1 -->
+        <path d="M155 100 Q340 115 638 100" stroke="#5B5457" stroke-width="1.5" fill="none" stroke-dasharray="5 3" marker-end="url(#rarr)"/>
+        <rect x="220" y="230" width="230" height="24" rx="4" fill="#EEECEB"/>
+        <text x="230" y="246" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9" font-weight="700" fill="#5B5457">② Read across — what's added at each level?</text>
+        <defs>
+          <marker id="rarr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#5B5457"/></marker>
+        </defs>
+      </svg>
+      <p class="ref-note" style="text-align:center;margin-bottom:18px;">Example rubric — illustrative only. Weightings and descriptors will vary by assessment.</p>
+
+      <div class="info-card slate">
+        <strong>Start early, every time</strong>
+        <p>Assessments reward early and consistent engagement far more than last-minute effort. Even just reading the brief and rubric on the day they're released puts you ahead.</p>
+      </div>
+
+      <div class="reflection-block">
+        <div class="ref-eyebrow">Reflection prompt · Section 3</div>
+        <h3>Your note-taking and reading habits</h3>
+        <p>Which of the reading strategies above do you already use? Which do you not? Have you looked at the rubric for your first assessment yet — and if so, what did it tell you about where to focus your effort?</p>
+        <textarea placeholder="Write your thoughts here — this is for your eyes only." rows="4"></textarea>
+        <div class="section-end-note">↓ Continue to the next section when you're ready</div>
+      </div>
+
+    </div>
+  </details>
+
+  <!-- ════════════ SECTION 4 ════════════ -->
+  <details class="module-section sec-3">
+    <summary>
+      <div class="sec-num">4</div>
+      <div class="sec-title-wrap">
+        <h2>Research &amp; Writing</h2>
+        <div class="sec-subtitle">Finding and managing academic sources, and developing your writing as a practice</div>
+      </div>
+      <span class="done-badge">Done ✓</span>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </summary>
+    <div class="sec-body">
+
+      <h3>Searching for academic literature</h3>
+      <p>In almost every psychology assessment, you'll need to engage with peer-reviewed academic sources. This means learning to search for literature — not just Googling and hoping for the best.</p>
+
+      <div class="tool-pair">
+        <div class="tool-card">
+          <div class="tool-label">More powerful</div>
+          <h4>WSU Library Database</h4>
+          <p>Access to databases including PsycINFO and Web of Science, with advanced search filters. Best for complex, targeted searches. Link your student credentials for full-text access.</p>
+        </div>
+        <div class="tool-card">
+          <div class="tool-label">More accessible</div>
+          <h4>Google Scholar</h4>
+          <p>More user-friendly for quick searches. Link your WSU library credentials to access full-text articles directly. A good starting point when you have a topic or a seed reference.</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <strong>Good searching = good keywords</strong>
+        <p>Build your search terms from the assessment question itself, or from a starter reference if you have one. Try several keyword combinations — different terms surface different literature. Synonyms matter (e.g. "wellbeing" vs "mental health" vs "psychological distress").</p>
+      </div>
+
+      <!-- Keyword search process — reimagined as a "build your search string" mockup -->
+      <svg viewBox="0 0 660 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:640px;display:block;margin:16px auto 6px;" role="img" aria-label="Building a literature search: from assessment question, to a first keyword search, to a synonym-expanded search, to peer-reviewed results">
+
+        <!-- Eyebrow -->
+        <text x="330" y="16" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9" font-weight="600" letter-spacing="1.5" fill="#7A7577">YOUR ASSESSMENT QUESTION</text>
+
+        <!-- Question bubble -->
+        <rect x="30" y="26" width="600" height="62" rx="14" fill="#FDFBFA" stroke="#D8D5D4" stroke-width="1.5"/>
+        <text x="330" y="52" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="11" font-style="italic" fill="#4A4547">"What psychological factors influence student wellbeing</text>
+        <text x="330" y="69" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="11" font-style="italic" fill="#4A4547">during the transition to university?"</text>
+
+        <!-- Connector 1 -->
+        <path d="M330 88 L330 148" stroke="#A71D2A" stroke-width="1.8" fill="none" marker-end="url(#sarr)"/>
+        <circle cx="330" cy="102" r="11" fill="#A71D2A"/>
+        <text x="330" y="106" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="11" font-weight="700" fill="white">1</text>
+        <text x="352" y="106" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10" font-weight="600" fill="#A71D2A">Pick 2–4 core keywords</text>
+
+        <!-- Search bar 1 (pill mockup) -->
+        <rect x="30" y="150" width="600" height="50" rx="25" fill="white" stroke="#D8D5D4" stroke-width="1.5"/>
+        <circle cx="56" cy="175" r="7" fill="none" stroke="#7A7577" stroke-width="2"/>
+        <line x1="61" y1="180" x2="67" y2="186" stroke="#7A7577" stroke-width="2" stroke-linecap="round"/>
+        <text x="80" y="180" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="12" fill="#221F20">student wellbeing university transition</text>
+        <text x="330" y="215" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9.5" font-style="italic" fill="#7A7577">A direct start — but narrow. Different authors use different words for the same idea.</text>
+
+        <!-- Connector 2 -->
+        <path d="M330 224 L330 274" stroke="#221F20" stroke-width="1.8" fill="none" marker-end="url(#garr)"/>
+        <circle cx="330" cy="238" r="11" fill="#221F20"/>
+        <text x="330" y="242" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="11" font-weight="700" fill="white">2</text>
+        <text x="352" y="242" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10" font-weight="600" fill="#221F20">Expand with synonyms, joined by OR</text>
+
+        <!-- Search bar 2 (pill mockup, black accent, two lines) -->
+        <rect x="30" y="276" width="600" height="62" rx="25" fill="#FDFBFA" stroke="#221F20" stroke-opacity=".4" stroke-width="1.5"/>
+        <circle cx="56" cy="307" r="7" fill="none" stroke="#221F20" stroke-width="2"/>
+        <line x1="61" y1="312" x2="67" y2="318" stroke="#221F20" stroke-width="2" stroke-linecap="round"/>
+        <text x="80" y="300" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10.5" fill="#221F20">("wellbeing" OR "mental health" OR "psychological distress")</text>
+        <text x="80" y="317" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10.5" fill="#221F20">AND "university students"</text>
+        <text x="330" y="357" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="9.5" font-style="italic" fill="#7A7577">Different terms surface different literature — cast the net wider before narrowing.</text>
+
+        <!-- Connector 3 -->
+        <path d="M330 366 L330 404" stroke="#A71D2A" stroke-width="1.8" fill="none" marker-end="url(#sarr)"/>
+        <circle cx="330" cy="380" r="11" fill="#A71D2A"/>
+        <text x="330" y="384" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="11" font-weight="700" fill="white">3</text>
+        <text x="352" y="384" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10" font-weight="600" fill="#A71D2A">Run it, skim results, refine</text>
+
+        <!-- Database chips -->
+        <rect x="40" y="406" width="180" height="32" rx="16" fill="#EEECEB" stroke="#D9D5D4" stroke-width="1"/>
+        <rect x="240" y="406" width="180" height="32" rx="16" fill="#EEECEB" stroke="#D9D5D4" stroke-width="1"/>
+        <rect x="440" y="406" width="180" height="32" rx="16" fill="#EEECEB" stroke="#D9D5D4" stroke-width="1"/>
+        <text x="130" y="427" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10.5" font-weight="600" fill="#5B5457">PsycINFO</text>
+        <text x="330" y="427" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10.5" font-weight="600" fill="#5B5457">Web of Science</text>
+        <text x="530" y="427" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="10.5" font-weight="600" fill="#5B5457">Google Scholar</text>
+
+        <!-- Funnel lines converging into result card -->
+        <path d="M130 438 Q130 452 330 460" stroke="#7A7577" stroke-width="1.2" fill="none"/>
+        <path d="M330 438 L330 460" stroke="#7A7577" stroke-width="1.2" fill="none"/>
+        <path d="M530 438 Q530 452 330 460" stroke="#7A7577" stroke-width="1.2" fill="none"/>
+
+        <!-- Result card -->
+        <rect x="30" y="460" width="600" height="38" rx="10" fill="#A71D2A"/>
+        <text x="330" y="484" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="13" font-weight="700" fill="white">Peer-reviewed literature</text>
+
+        <defs>
+          <marker id="sarr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#A71D2A"/></marker>
+          <marker id="garr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#221F20"/></marker>
+        </defs>
+      </svg>
+      <p class="ref-note" style="text-align:center;margin-bottom:4px;">Building good keywords is the single biggest lever on the quality of your searches.</p>
+
+      <h3>Referencing</h3>
+      <p>Psychology uses APA referencing style. This is a skill that improves with practice — don't expect to master it immediately. The WSU Library provides guides covering the most common source types.</p>
+
+      <div class="info-card ink">
+        <strong>Referencing resources</strong>
+        <p>
+          <a href="https://library.westernsydney.edu.au/main/resources/referencing-citation" target="_blank">WSU Library: Referencing &amp; Citation Guides</a> ·
+          <a href="https://library.westernsydney.edu.au/main/resources/research-skills/study-smart" target="_blank">Library Study Smart</a>
+        </p>
+      </div>
+
+      <h3>Managing your references</h3>
+      <p>A reference manager stores all your sources in one place and generates formatted reference lists automatically — saving you significant time and reducing formatting errors. It's worth investing time to learn one early in your degree.</p>
+
+      <div class="tool-pair">
+        <div class="tool-card">
+          <div class="tool-label">Available via WSU</div>
+          <h4>EndNote</h4>
+          <p>WSU provides all students with EndNote access. Feature-rich and integrates with Word. A strong choice if you plan to write extensively across your degree.</p>
+        </div>
+        <div class="tool-card">
+          <div class="tool-label">Free alternative</div>
+          <h4>Zotero</h4>
+          <p>A free, open-source reference manager with excellent browser integration. Many researchers prefer it for its ease of use. A great option if you want something that works quickly.</p>
+        </div>
+      </div>
+
+      <hr class="content-divider">
+
+      <h3>Developing your writing</h3>
+      <p>Academic writing is a skill — and like all skills, it improves only through deliberate practice. You will encounter written assessments throughout your degree. The good news: it genuinely gets easier and more satisfying the more you do it.</p>
+      <p>Writing works best as a <strong>cycle</strong>, not a single event — mirroring the self-regulated learning process from Section 1:</p>
+
+      <svg viewBox="0 0 660 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:660px;display:block;margin:16px auto;" role="img" aria-label="Writing cycle: Draft, Read, Revise, Submit">
+        <!-- Boxes -->
+        <rect x="10" y="18" width="128" height="64" rx="7" fill="#F8E8E9"/>
+        <rect x="178" y="18" width="128" height="64" rx="7" fill="#EEECEB"/>
+        <rect x="346" y="18" width="128" height="64" rx="7" fill="#EEECEB"/>
+        <rect x="514" y="18" width="136" height="64" rx="7" fill="#A71D2A"/>
+        <!-- Labels -->
+        <text x="74" y="44" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="12" font-weight="700" fill="#A71D2A">Draft</text>
+        <text x="242" y="44" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="12" font-weight="700" fill="#5B5457">Read</text>
+        <text x="410" y="44" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="12" font-weight="700" fill="#221F20">Revise</text>
+        <text x="582" y="44" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="12" font-weight="700" fill="white">Submit</text>
+        <!-- Subtitles -->
+        <text x="74" y="60" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="#C22F3D">Get ideas down</text>
+        <text x="74" y="71" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="#C22F3D">without judgement</text>
+        <text x="242" y="60" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="#5B5457">Be your own</text>
+        <text x="242" y="71" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="#5B5457">toughest reader</text>
+        <text x="410" y="60" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="#221F20">Structure, clarity,</text>
+        <text x="410" y="71" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="#221F20">evidence</text>
+        <text x="582" y="60" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="rgba(255,255,255,.75)">After ≥2 full</text>
+        <text x="582" y="71" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="8.5" fill="rgba(255,255,255,.75)">passes</text>
+        <!-- Bidirectional arrows between Draft↔Read↔Revise -->
+        <path d="M140 50 L176 50" stroke="#A71D2A" stroke-width="1.8" fill="none" marker-end="url(#wa1)" marker-start="url(#wa2)"/>
+        <path d="M308 50 L344 50" stroke="#A71D2A" stroke-width="1.8" fill="none" marker-end="url(#wa1)" marker-start="url(#wa2)"/>
+        <!-- One-way arrow Revise→Submit -->
+        <path d="M476 50 L512 50" stroke="#A71D2A" stroke-width="1.8" fill="none" marker-end="url(#wa1)"/>
+        <defs>
+          <marker id="wa1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#A71D2A"/></marker>
+          <marker id="wa2" markerWidth="7" markerHeight="7" refX="2" refY="3" orient="auto-start-reverse"><path d="M0,0 L0,6 L7,3 z" fill="#A71D2A"/></marker>
+        </defs>
+      </svg>
+
+      <div class="info-card">
+        <strong>On using AI writing tools</strong>
+        <p>Tools like Grammarly or ChatGPT can help with grammar, restructuring, or getting unstuck. But the critical thinking must start and end with <em>you</em>. AI tools don't understand your argument, your evidence, or your discipline's standards. Use them as a sounding board, not a ghostwriter — and always check your subject's academic integrity guidelines.</p>
+      </div>
+
+      <div class="info-card ink">
+        <strong>Academic Literacy Workshops — WSU</strong>
+        <p>The university offers Academic Literacy Workshops for all students, online and in person. These cover academic writing, critical thinking, and research skills in depth. Check out <a href="https://library.westernsydney.edu.au/main/resources/research-skills/study-smart" target="_blank">Library Study Smart</a> for current offerings — they're free and genuinely useful.</p>
+      </div>
+
+      <div class="reflection-block">
+        <div class="ref-eyebrow">Reflection prompt · Section 4</div>
+        <h3>Your relationship with writing</h3>
+        <p>How do you feel about academic writing right now? Have you used a draft–read–revise process before? What's one concrete thing you could do differently in your next piece of writing based on what you've just read?</p>
+        <textarea placeholder="Write your thoughts here — this is for your eyes only." rows="4"></textarea>
+        <div class="section-end-note">↓ You've reached the end of the module</div>
+      </div>
+
+    </div>
+  </details>
+
+  <!-- ══ REPORT GENERATOR ══ -->
+  <div class="report-block">
+    <h3>Generate your reflection report</h3>
+    <p>Pulls together everything you've written in the reflection boxes above into one PDF you can keep, print, or share with a mentor. Nothing is uploaded — it's built right here in your browser.</p>
+    <div class="report-name-row">
+      <input type="text" id="report-name" placeholder="Your name (optional)">
+    </div>
+    <button class="report-btn" id="generate-report-btn" onclick="generateSRLReport()">↓ Generate My Reflection Report (PDF)</button>
+    <p class="report-note">You can generate this as many times as you like as you add to your reflections.</p>
+  </div>
+
+  <!-- ══ COMPLETION BANNER — always visible ══ -->
+  <div class="completion-banner">
+    <h2>Key support &amp; resources</h2>
+    <p>Return to this page any time as a reference throughout your studies.</p>
+    <div class="support-links">
+      <a class="support-link" href="https://www.westernsydney.edu.au/currentstudents/current_students/services_and_facilities" target="_blank">Student Services</a>
+      <a class="support-link" href="https://library.westernsydney.edu.au/main/resources/research-skills/study-smart" target="_blank">Library Study Smart</a>
+      <a class="support-link" href="https://www.westernsydney.edu.au/currentstudents/current_students/academic_standing/disruption_to_studies" target="_blank">Disruption to Studies</a>
+      <a class="support-link" href="https://library.westernsydney.edu.au/main/resources/referencing-citation" target="_blank">Referencing Guides</a>
+    </div>
+  </div>
+
+</main>
+
+<script>
+function generateSRLReport() {
+  const btn = document.getElementById('generate-report-btn');
+  const blocks = Array.from(document.querySelectorAll('.reflection-block'));
+
+  const entries = blocks.map((block, i) => ({
+    label: (block.querySelector('.ref-eyebrow')?.textContent || `Reflection ${i + 1}`).trim(),
+    title: (block.querySelector('h3')?.textContent || '').trim(),
+    prompt: (block.querySelector('p')?.textContent || '').trim(),
+    response: (block.querySelector('textarea')?.value || '').trim(),
+  }));
+
+  const anyResponse = entries.some(e => e.response.length > 0);
+  if (!anyResponse) {
+    const proceed = confirm("You haven't written anything in the reflection boxes yet. Generate a blank template anyway?");
+    if (!proceed) return;
+  }
+
+  if (!window.jspdf) {
+    alert("The report tool couldn't load (no internet connection?). Please check your connection and try again.");
+    return;
+  }
+
+  const originalLabel = btn.textContent;
+  btn.textContent = 'Generating…';
+  btn.disabled = true;
+
+  try {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+    const pageW = doc.internal.pageSize.getWidth();
+    const pageH = doc.internal.pageSize.getHeight();
+    const margin = 44;
+    const contentW = pageW - margin * 2;
+
+    const CRIMSON_DK = [92, 15, 22];
+    const CRIMSON = [167, 29, 42];
+    const INK = [34, 31, 32];
+    const INK_MD = [74, 69, 71];
+    const INK_LT = [122, 117, 119];
+    const BORDER = [216, 213, 212];
+    const CREAM = [253, 251, 250];
+
+    const studentName = document.getElementById('report-name').value.trim();
+    const dateStr = new Date().toLocaleDateString('en-AU', { year: 'numeric', month: 'long', day: 'numeric' });
+
+    function drawBigHeader() {
+      doc.setFillColor(...CRIMSON_DK);
+      doc.rect(0, 0, pageW, 92, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9);
+      doc.text('WESTERN SYDNEY UNIVERSITY  ·  BEING PREPARED FOR UNI', margin, 28);
+      doc.setFontSize(18);
+      doc.text('My Self-Regulated Learning Reflections', margin, 52);
+      doc.setFont('helvetica', 'italic');
+      doc.setFontSize(10);
+      doc.setTextColor(255, 255, 255);
+      const sub = studentName ? `${studentName}  ·  Generated ${dateStr}` : `Generated ${dateStr}`;
+      doc.text(sub, margin, 73);
+    }
+
+    function drawContinuedHeader() {
+      doc.setFillColor(...CRIMSON_DK);
+      doc.rect(0, 0, pageW, 40, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10.5);
+      doc.text('My Self-Regulated Learning Reflections — continued', margin, 25);
+    }
+
+    function drawFooter(pageNum, pageCount) {
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8);
+      doc.setTextColor(...INK_LT);
+      doc.text('Western Sydney University · Being Prepared for Uni', margin, pageH - 24);
+      doc.text(`Page ${pageNum} of ${pageCount}`, pageW - margin, pageH - 24, { align: 'right' });
+    }
+
+    let y = 120;
+    drawBigHeader();
+
+    function checkBreak(needed) {
+      if (y + needed > pageH - 60) {
+        doc.addPage();
+        drawContinuedHeader();
+        y = 66;
+      }
+    }
+
+    entries.forEach((entry) => {
+      checkBreak(70);
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9);
+      doc.setTextColor(...CRIMSON);
+      doc.text(entry.label.toUpperCase(), margin, y);
+      y += 17;
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(13.5);
+      doc.setTextColor(...INK);
+      doc.text(entry.title, margin, y);
+      y += 19;
+
+      if (entry.prompt) {
+        doc.setFont('helvetica', 'italic');
+        doc.setFontSize(9.5);
+        doc.setTextColor(...INK_MD);
+        const promptLines = doc.splitTextToSize(entry.prompt, contentW);
+        promptLines.forEach(line => {
+          checkBreak(13);
+          doc.text(line, margin, y);
+          y += 13;
+        });
+        y += 8;
+      }
+
+      const hasResponse = entry.response.length > 0;
+      const respText = hasResponse ? entry.response : 'No response recorded for this prompt yet.';
+      doc.setFont('helvetica', hasResponse ? 'normal' : 'italic');
+      doc.setFontSize(10.5);
+      const respLines = doc.splitTextToSize(respText, contentW - 24);
+      const boxH = respLines.length * 14 + 20;
+
+      checkBreak(boxH + 30);
+
+      doc.setDrawColor(...BORDER);
+      doc.setFillColor(...CREAM);
+      doc.roundedRect(margin, y, contentW, boxH, 6, 6, 'FD');
+
+      doc.setTextColor(hasResponse ? INK[0] : INK_LT[0], hasResponse ? INK[1] : INK_LT[1], hasResponse ? INK[2] : INK_LT[2]);
+      let ty = y + 19;
+      respLines.forEach(line => {
+        doc.text(line, margin + 12, ty);
+        ty += 14;
+      });
+
+      y += boxH + 28;
+    });
+
+    const pageCount = doc.internal.getNumberOfPages();
+    for (let p = 1; p <= pageCount; p++) {
+      doc.setPage(p);
+      drawFooter(p, pageCount);
+    }
+
+    const fileSafeName = studentName ? studentName.replace(/[^a-z0-9]+/gi, '_') : 'My';
+    doc.save(`${fileSafeName}_SRL_Reflections.pdf`);
+  } catch (err) {
+    console.error(err);
+    alert('Something went wrong generating the report. Please try again.');
+  } finally {
+    btn.textContent = originalLabel;
+    btn.disabled = false;
+  }
+}
+</script>
+
+</body>
+</html>
