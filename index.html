@@ -229,8 +229,12 @@ body {
   font-size: .8rem;
   color: var(--ink-lt);
   font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
   transition: background .2s, color .2s, border-color .2s;
 }
+.ps-item:hover { background: var(--parchment); border-color: var(--parchment-dk); }
+.ps-item:focus-visible { outline: 2px solid var(--crimson); outline-offset: 2px; }
 .ps-dot {
   width: 7px; height: 7px;
   border-radius: 50%;
@@ -238,8 +242,15 @@ body {
   flex-shrink: 0;
   transition: background .2s;
 }
+.ps-item.is-complete {
+  background: var(--sem-green-lt);
+  border-color: rgba(90,122,78,.3);
+  color: var(--sem-green);
+}
+.ps-item.is-complete:hover { background: var(--sem-green-lt); }
+.ps-item.is-complete .ps-dot { background: var(--sem-green); }
 
-/* Static progress pills — no checkbox dependency */
+/* Progress pills are clickable anchors that jump to (and open) their section. */
 
 /* ══════════════════════════════════════════
    CHECKLIST DOWNLOAD BAR
@@ -258,6 +269,7 @@ body {
 }
 .checklist-bar p { font-size: .88rem; color: var(--ink-md); margin: 0; }
 .checklist-bar strong { color: var(--ink); }
+.link-notice { text-align: center; font-size: .78rem; color: var(--ink-lt); margin: 0 0 18px; }
 .dl-btn {
   padding: 8px 17px;
   background: var(--crimson);
@@ -350,8 +362,21 @@ body {
   font-weight: 400;
 }
 
-/* Done badge — hidden (no checkbox state available in Blackboard) */
-.done-badge { display: none; }
+/* Done badge — shown once a section is marked complete */
+.done-badge {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: var(--sem-green-lt);
+  color: var(--sem-green);
+  font-size: .74rem;
+  font-weight: 600;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.module-section.is-complete .done-badge { display: inline-flex; }
 
 /* Chevron */
 .chevron {
@@ -480,6 +505,8 @@ body {
   letter-spacing: 0;
   font-family: var(--font-body);
 }
+.tool-card h4 a { color: var(--crimson); text-decoration: underline; }
+.tool-card h4 a:hover { color: var(--crimson-md); }
 .tool-card p { font-size: .85rem; margin: 0; color: var(--ink-md); }
 
 /* ══════════════════════════════════════════
@@ -572,13 +599,69 @@ body {
 }
 
 /* ══════════════════════════════════════════
-   SECTION END NOTE (replaces checkbox done-label)
+   REFLECTION ACTIONS ROW
+   Completion toggle (left) + continue button (right)
 ══════════════════════════════════════════ */
+.ref-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.complete-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: .86rem;
+  font-weight: 500;
+  color: rgba(255,255,255,.85);
+  user-select: none;
+}
+.complete-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 1px; height: 1px;
+}
+.toggle-track {
+  position: relative;
+  width: 38px; height: 22px;
+  border-radius: 99px;
+  background: rgba(255,255,255,.18);
+  border: 1px solid rgba(255,255,255,.32);
+  flex-shrink: 0;
+  transition: background .18s, border-color .18s;
+}
+.toggle-thumb {
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--white);
+  transition: transform .18s;
+}
+.complete-toggle input:checked ~ .toggle-track {
+  background: var(--sem-green);
+  border-color: var(--sem-green);
+}
+.complete-toggle input:checked ~ .toggle-track .toggle-thumb {
+  transform: translateX(16px);
+}
+.complete-toggle input:focus-visible ~ .toggle-track {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+}
+.complete-toggle .toggle-label-text.is-done { display: none; }
+.complete-toggle input:checked ~ .toggle-label-text.is-todo { display: none; }
+.complete-toggle input:checked ~ .toggle-label-text.is-done { display: inline; }
+
 .section-end-note {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 14px;
   padding: 10px 20px;
   background: rgba(255,255,255,.14);
   color: var(--white);
@@ -586,6 +669,17 @@ body {
   border-radius: var(--r-sm);
   font-size: .86rem;
   font-weight: 500;
+  font-family: var(--font-body);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  transition: background .15s;
+}
+.section-end-note:hover { background: rgba(255,255,255,.22); }
+.section-end-note:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
 }
 
 /* ══════════════════════════════════════════
@@ -600,6 +694,41 @@ body {
   border-radius: var(--r-lg);
   margin-top: 26px;
 }
+
+/* ══════════════════════════════════════════
+   REFERENCES
+══════════════════════════════════════════ */
+.references-block {
+  margin-top: 26px;
+  padding: 24px 26px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-sm);
+}
+.references-block h2 {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--crimson);
+  margin: 0 0 16px;
+}
+.references-block ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.references-block li {
+  font-size: .86rem;
+  color: var(--ink-md);
+  line-height: 1.65;
+  margin-bottom: 14px;
+  padding-left: 28px;
+  text-indent: -28px;
+}
+.references-block li:last-child { margin-bottom: 0; }
+.references-block a { color: var(--crimson-md); word-break: break-all; }
+.references-block a:hover { color: var(--crimson); }
 .completion-banner h2 {
   font-family: var(--font-body);
   font-size: 1.5rem;
@@ -724,9 +853,13 @@ body {
 </div>
 
 <!-- ══════════════════════════════════════════════════════════
-     MAIN — all checkboxes MUST be direct siblings of
-     .progress-display, each details.sec-N, and .completion-banner
-     for CSS sibling selectors to work.
+     MAIN — section completion AND reflection text are both
+     tracked via JS + localStorage (see the <script> block at
+     the end of the page). Each details[data-sec] section pairs
+     with a .complete-checkbox and a .ps-item sharing the same
+     data-sec, and each .reflection-textarea auto-saves its own
+     content keyed the same way. All of this is per-browser —
+     it does not sync across devices or survive cleared browser data.
 ══════════════════════════════════════════════════════════ -->
 <main id="main">
 
@@ -734,21 +867,23 @@ body {
   <div class="progress-display">
     <div class="pd-label">This module covers</div>
     <div class="progress-steps">
-      <div class="ps-item"><div class="ps-dot"></div>1 · Motivation &amp; SRL</div>
-      <div class="ps-item"><div class="ps-dot"></div>2 · Setting up for success</div>
-      <div class="ps-item"><div class="ps-dot"></div>3 · Notes &amp; Assessments</div>
-      <div class="ps-item"><div class="ps-dot"></div>4 · Research &amp; Writing</div>
+      <a class="ps-item" data-sec="0" href="#module-section-0"><div class="ps-dot"></div>1 · Motivation &amp; SRL</a>
+      <a class="ps-item" data-sec="1" href="#module-section-1"><div class="ps-dot"></div>2 · Setting up for success</a>
+      <a class="ps-item" data-sec="2" href="#module-section-2"><div class="ps-dot"></div>3 · Notes &amp; Assessments</a>
+      <a class="ps-item" data-sec="3" href="#module-section-3"><div class="ps-dot"></div>4 · Research &amp; Writing</a>
     </div>
   </div>
 
+  <p class="link-notice">External links throughout this module open in a new tab, so you won't lose your place.</p>
+
   <!-- Checklist bar -->
   <div class="checklist-bar">
-    <p><strong>Self-Regulated Learning Checklist</strong> — download as a PDF, print it, and keep it on hand throughout your studies.</p>
-    <a class="dl-btn" href="SRL_Checklist_WSU.pdf" download="SRL_Checklist_WSU.pdf">↓ Download PDF Checklist</a>
+    <p><strong>Self-Regulated Learning Checklist</strong> — opens as a fillable PDF in a new tab. Print it, or save/annotate it digitally.</p>
+    <a class="dl-btn" href="SRL_Checklist_WSU.pdf" target="_blank" rel="noopener">↗ Open PDF Checklist</a>
   </div>
 
   <!-- ════════════ SECTION 1 ════════════ -->
-  <details class="module-section sec-0" open>
+  <details class="module-section sec-0" data-sec="0" id="module-section-0" open>
     <summary>
       <div class="sec-num">1</div>
       <div class="sec-title-wrap">
@@ -892,28 +1027,35 @@ body {
           <marker id="arr4" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#7A7577"/></marker>
         </defs>
       </svg>
-      <p class="ref-note" style="text-align:center;">Adapted from Zimmerman &amp; Moylan (2009), as presented in Panadero (2017).</p>
+
+      <p style="font-size:.74rem; color:var(--ink-lt); margin-top:6px; font-style:normal; text-align:center;">For an accessible overview of these ideas, see <a href="https://doi.org/10.3389/fpsyg.2017.00422" target="_blank" rel="noopener">Panadero (2017)</a> — a widely-cited review of self-regulated learning models, free to read online.</p>
 
       <div class="info-card">
         <strong>Quick self-check</strong>
         <p>When you read for class, do you make up questions to help focus? When something is hard, do you try a different approach? Do you have strategies for managing competing demands on your time? If not — this module is a good place to start building them.</p>
       </div>
 
-      <p class="ref-note">Framework drawn from Panadero (2017) and Zimmerman &amp; Moylan (2009); practical strategies from Hartman (2001).</p>
-
       <div class="reflection-block">
         <div class="ref-eyebrow">Reflection prompt · Section 1</div>
         <h3>What's driving you?</h3>
         <p>What are your main motivations for being at university right now? Are any of them in tension with each other? When the going gets tough, what do you think will keep you going?</p>
-        <textarea placeholder="Write your thoughts here — this is for your eyes only." rows="4"></textarea>
-        <div class="section-end-note">↓ Continue to the next section when you're ready</div>
+        <textarea class="reflection-textarea" data-sec="0" placeholder="Write your thoughts here — this is for your eyes only, and saved automatically in this browser." rows="4"></textarea>
+        <div class="ref-actions">
+          <label class="complete-toggle">
+            <input type="checkbox" class="complete-checkbox" data-sec="0">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            <span class="toggle-label-text is-todo">Mark this section complete</span>
+            <span class="toggle-label-text is-done">Section complete ✓</span>
+          </label>
+          <button type="button" class="section-end-note" data-next-sec="1">↓ Continue to the next section</button>
+        </div>
       </div>
 
     </div>
   </details>
 
   <!-- ════════════ SECTION 2 ════════════ -->
-  <details class="module-section sec-1">
+  <details class="module-section sec-1" data-sec="1" id="module-section-1">
     <summary>
       <div class="sec-num">2</div>
       <div class="sec-title-wrap">
@@ -959,7 +1101,7 @@ body {
 
       <h3>What university expects from you</h3>
       <div class="info-card crimson">
-        <strong>Your responsibilities</strong>
+        <strong>Your responsibility</strong>
         <p>Managing your own study time, staying self-paced, tracking your progress, and actively seeking out the resources and help you need.</p>
       </div>
       <div class="info-card">
@@ -985,26 +1127,26 @@ body {
         <div class="tool-card">
           <div class="tool-label">School-level support</div>
           <h4>Psychology contacts</h4>
-          <p>General: <strong>psychology@westernsydney.edu.au</strong><br>Academic advice: <strong>psychology-UG-ACA@westernsydney.edu.au</strong><br><small>(Follow the auto-reply instructions carefully.)</small></p>
+          <p>General: <strong>psychology@westernsydney.edu.au</strong><br><small>For subject-specific questions, contact your subject coordinator directly.</small></p>
         </div>
       </div>
 
       <div class="info-card ink">
         <strong>Key support links</strong>
         <p>
-          <a href="https://www.westernsydney.edu.au/currentstudents/current_students/services_and_facilities" target="_blank">Student Services &amp; Facilities</a> ·
-          <a href="https://library.westernsydney.edu.au/main/resources/research-skills/study-smart" target="_blank">Library Study Smart</a> ·
-          <a href="https://www.westernsydney.edu.au/currentstudents/current_students/forms" target="_blank">Student Forms</a> ·
-          <a href="https://www.westernsydney.edu.au/currentstudents/current_students/academic_standing/disruption_to_studies" target="_blank">Disruption to Studies</a>
+          <a href="https://www.westernsydney.edu.au/students/services-and-facilities" target="_blank" rel="noopener">Student Services &amp; Facilities</a> ·
+          <a href="https://www.westernsydney.edu.au/studysmart/home" target="_blank" rel="noopener">Library Learning Hub</a> ·
+          <a href="https://www.westernsydney.edu.au/students/forms" target="_blank" rel="noopener">Student Forms</a> ·
+          <a href="https://www.westernsydney.edu.au/students/services-and-facilities/special-consideration" target="_blank" rel="noopener">Special Consideration</a>
         </p>
       </div>
 
       <h3>Practical steps to take right now</h3>
       <ul>
-        <li>Access your Learning Guide for each subject — it contains everything you need to know about what's expected</li>
-        <li>Map all your assessment due dates into one place (calendar, planner, or spreadsheet)</li>
+        <li>Access your Subject Outline for each subject — it contains everything you need to know about what's expected</li>
+        <li>Map all your assessment due dates into one place — you can use your own calendar, planner, or spreadsheet, or the <a href="https://library.westernsydney.edu.au/students/study-smart-skills/assignment-planner" target="_blank" rel="noopener">Assignment Planner web app</a></li>
         <li>Identify any heavy periods or clashes and plan around them now, not when they arrive</li>
-        <li>Explore Degree Works to understand your academic pathway</li>
+        <li>Explore <a href="https://www.westernsydney.edu.au/currentstudents/how-to-course-progress" target="_blank" rel="noopener">Degree Works</a> to understand your academic pathway</li>
         <li>Set intentional limits on phone and social media use during study time</li>
       </ul>
 
@@ -1012,15 +1154,23 @@ body {
         <div class="ref-eyebrow">Reflection prompt · Section 2</div>
         <h3>Where are the gaps?</h3>
         <p>Which of the systems and supports above have you already explored? Which are unfamiliar? Is there anything you've been putting off — like building a study schedule, or knowing who to contact if things go wrong?</p>
-        <textarea placeholder="Write your thoughts here — this is for your eyes only." rows="4"></textarea>
-        <div class="section-end-note">↓ Continue to the next section when you're ready</div>
+        <textarea class="reflection-textarea" data-sec="1" placeholder="Write your thoughts here — this is for your eyes only, and saved automatically in this browser." rows="4"></textarea>
+        <div class="ref-actions">
+          <label class="complete-toggle">
+            <input type="checkbox" class="complete-checkbox" data-sec="1">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            <span class="toggle-label-text is-todo">Mark this section complete</span>
+            <span class="toggle-label-text is-done">Section complete ✓</span>
+          </label>
+          <button type="button" class="section-end-note" data-next-sec="2">↓ Continue to the next section</button>
+        </div>
       </div>
 
     </div>
   </details>
 
   <!-- ════════════ SECTION 3 ════════════ -->
-  <details class="module-section sec-2">
+  <details class="module-section sec-2" data-sec="2" id="module-section-2">
     <summary>
       <div class="sec-num">3</div>
       <div class="sec-title-wrap">
@@ -1087,8 +1237,8 @@ body {
       <h3>Analysing your assessments</h3>
       <p>One of the most common reasons students underperform is not reading assessment information carefully enough. Every assessment comes with multiple sources — use them all.</p>
       <ul>
-        <li><strong>Learning Guide:</strong> the official specification of what is expected</li>
-        <li><strong>vUWS site:</strong> may contain additional guidance, examples, or resources from your lecturer</li>
+        <li><strong><a href="https://library.westernsydney.edu.au/" target="_blank" rel="noopener">Subject Outline</a>:</strong> the official specification of what is expected</li>
+        <li><strong>Ultra site:</strong> may contain additional guidance, examples, or resources from your lecturer</li>
         <li><strong>Marking rubric:</strong> the most direct statement of how your work will be evaluated</li>
         <li><strong>Peers:</strong> discussing your understanding of an assessment (not answers) is legitimate and useful</li>
         <li><strong>Your tutor or subject coordinator:</strong> if in doubt, ask — before it's due</li>
@@ -1187,15 +1337,23 @@ body {
         <div class="ref-eyebrow">Reflection prompt · Section 3</div>
         <h3>Your note-taking and reading habits</h3>
         <p>Which of the reading strategies above do you already use? Which do you not? Have you looked at the rubric for your first assessment yet — and if so, what did it tell you about where to focus your effort?</p>
-        <textarea placeholder="Write your thoughts here — this is for your eyes only." rows="4"></textarea>
-        <div class="section-end-note">↓ Continue to the next section when you're ready</div>
+        <textarea class="reflection-textarea" data-sec="2" placeholder="Write your thoughts here — this is for your eyes only, and saved automatically in this browser." rows="4"></textarea>
+        <div class="ref-actions">
+          <label class="complete-toggle">
+            <input type="checkbox" class="complete-checkbox" data-sec="2">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            <span class="toggle-label-text is-todo">Mark this section complete</span>
+            <span class="toggle-label-text is-done">Section complete ✓</span>
+          </label>
+          <button type="button" class="section-end-note" data-next-sec="3">↓ Continue to the next section</button>
+        </div>
       </div>
 
     </div>
   </details>
 
   <!-- ════════════ SECTION 4 ════════════ -->
-  <details class="module-section sec-3">
+  <details class="module-section sec-3" data-sec="3" id="module-section-3">
     <summary>
       <div class="sec-num">4</div>
       <div class="sec-title-wrap">
@@ -1213,12 +1371,12 @@ body {
       <div class="tool-pair">
         <div class="tool-card">
           <div class="tool-label">More powerful</div>
-          <h4>WSU Library Database</h4>
+          <h4><a href="https://uws.primo.exlibrisgroup.com/discovery/search?vid=61UWSTSYD_INST:UWS_ALMA&amp;lang=en" target="_blank" rel="noopener">WSU Library Database</a></h4>
           <p>Access to databases including PsycINFO and Web of Science, with advanced search filters. Best for complex, targeted searches. Link your student credentials for full-text access.</p>
         </div>
         <div class="tool-card">
           <div class="tool-label">More accessible</div>
-          <h4>Google Scholar</h4>
+          <h4><a href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar</a></h4>
           <p>More user-friendly for quick searches. Link your WSU library credentials to access full-text articles directly. A good starting point when you have a topic or a seed reference.</p>
         </div>
       </div>
@@ -1297,28 +1455,28 @@ body {
       <p class="ref-note" style="text-align:center;margin-bottom:4px;">Building good keywords is the single biggest lever on the quality of your searches.</p>
 
       <h3>Referencing</h3>
-      <p>Psychology uses APA referencing style. This is a skill that improves with practice — don't expect to master it immediately. The WSU Library provides guides covering the most common source types.</p>
+      <p>Psychology uses APA referencing style. This is a skill that improves with practice — don't expect to master it immediately. The WSU Library provides referencing and citation guides covering the most common source types.</p>
 
       <div class="info-card ink">
         <strong>Referencing resources</strong>
         <p>
-          <a href="https://library.westernsydney.edu.au/main/resources/referencing-citation" target="_blank">WSU Library: Referencing &amp; Citation Guides</a> ·
-          <a href="https://library.westernsydney.edu.au/main/resources/research-skills/study-smart" target="_blank">Library Study Smart</a>
+          <a href="https://library.westernsydney.edu.au/students/referencing-citation" target="_blank" rel="noopener">WSU Library: Referencing &amp; Citation Guides</a> ·
+          <a href="https://www.westernsydney.edu.au/studysmart/home" target="_blank" rel="noopener">Library Learning Hub</a>
         </p>
       </div>
 
       <h3>Managing your references</h3>
-      <p>A reference manager stores all your sources in one place and generates formatted reference lists automatically — saving you significant time and reducing formatting errors. It's worth investing time to learn one early in your degree.</p>
+      <p>A <a href="https://library.westernsydney.edu.au/students/referencing-citation/citation-tools" target="_blank" rel="noopener">reference manager</a> stores all your sources in one place and generates formatted reference lists automatically — saving you significant time and reducing formatting errors. It's worth investing time to learn one early in your degree.</p>
 
       <div class="tool-pair">
         <div class="tool-card">
           <div class="tool-label">Available via WSU</div>
-          <h4>EndNote</h4>
+          <h4><a href="https://library.westernsydney.edu.au/students/referencing-citation/citation-tools" target="_blank" rel="noopener">EndNote</a></h4>
           <p>WSU provides all students with EndNote access. Feature-rich and integrates with Word. A strong choice if you plan to write extensively across your degree.</p>
         </div>
         <div class="tool-card">
           <div class="tool-label">Free alternative</div>
-          <h4>Zotero</h4>
+          <h4><a href="https://www.zotero.org/" target="_blank" rel="noopener">Zotero</a></h4>
           <p>A free, open-source reference manager with excellent browser integration. Many researchers prefer it for its ease of use. A great option if you want something that works quickly.</p>
         </div>
       </div>
@@ -1367,15 +1525,23 @@ body {
 
       <div class="info-card ink">
         <strong>Academic Literacy Workshops — WSU</strong>
-        <p>The university offers Academic Literacy Workshops for all students, online and in person. These cover academic writing, critical thinking, and research skills in depth. Check out <a href="https://library.westernsydney.edu.au/main/resources/research-skills/study-smart" target="_blank">Library Study Smart</a> for current offerings — they're free and genuinely useful.</p>
+        <p>The university offers Academic Literacy Workshops for all students, online and in person. These cover academic writing, critical thinking, and research skills in depth. Check out <a href="https://www.westernsydney.edu.au/studysmart/home/information-skills" target="_blank" rel="noopener">Library Information Skills</a> for current offerings — they're free and genuinely useful.</p>
       </div>
 
       <div class="reflection-block">
         <div class="ref-eyebrow">Reflection prompt · Section 4</div>
         <h3>Your relationship with writing</h3>
         <p>How do you feel about academic writing right now? Have you used a draft–read–revise process before? What's one concrete thing you could do differently in your next piece of writing based on what you've just read?</p>
-        <textarea placeholder="Write your thoughts here — this is for your eyes only." rows="4"></textarea>
-        <div class="section-end-note">↓ You've reached the end of the module</div>
+        <textarea class="reflection-textarea" data-sec="3" placeholder="Write your thoughts here — this is for your eyes only, and saved automatically in this browser." rows="4"></textarea>
+        <div class="ref-actions">
+          <label class="complete-toggle">
+            <input type="checkbox" class="complete-checkbox" data-sec="3">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            <span class="toggle-label-text is-todo">Mark this section complete</span>
+            <span class="toggle-label-text is-done">Section complete ✓</span>
+          </label>
+          <button type="button" class="section-end-note" data-action="finish">↓ You've reached the end — see your report</button>
+        </div>
       </div>
 
     </div>
@@ -1384,11 +1550,11 @@ body {
   <!-- ══ REPORT GENERATOR ══ -->
   <div class="report-block">
     <h3>Generate your reflection report</h3>
-    <p>Pulls together everything you've written in the reflection boxes above into one PDF you can keep, print, or share with a mentor. Nothing is uploaded — it's built right here in your browser.</p>
+    <p>Pulls together everything you've written in the reflection boxes above into one PDF, opened in a new tab where you can save, print, or share it with a mentor. Nothing is uploaded — it's built right here in your browser.</p>
     <div class="report-name-row">
       <input type="text" id="report-name" placeholder="Your name (optional)">
     </div>
-    <button class="report-btn" id="generate-report-btn" onclick="generateSRLReport()">↓ Generate My Reflection Report (PDF)</button>
+    <button class="report-btn" id="generate-report-btn" onclick="generateSRLReport()">↗ Generate My Reflection Report (PDF)</button>
     <p class="report-note">You can generate this as many times as you like as you add to your reflections.</p>
   </div>
 
@@ -1397,16 +1563,156 @@ body {
     <h2>Key support &amp; resources</h2>
     <p>Return to this page any time as a reference throughout your studies.</p>
     <div class="support-links">
-      <a class="support-link" href="https://www.westernsydney.edu.au/currentstudents/current_students/services_and_facilities" target="_blank">Student Services</a>
-      <a class="support-link" href="https://library.westernsydney.edu.au/main/resources/research-skills/study-smart" target="_blank">Library Study Smart</a>
-      <a class="support-link" href="https://www.westernsydney.edu.au/currentstudents/current_students/academic_standing/disruption_to_studies" target="_blank">Disruption to Studies</a>
-      <a class="support-link" href="https://library.westernsydney.edu.au/main/resources/referencing-citation" target="_blank">Referencing Guides</a>
+      <a class="support-link" href="https://www.westernsydney.edu.au/students/services-and-facilities" target="_blank" rel="noopener">Student Services</a>
+      <a class="support-link" href="https://www.westernsydney.edu.au/studysmart/home" target="_blank" rel="noopener">Library Learning Hub</a>
+      <a class="support-link" href="https://www.westernsydney.edu.au/students/services-and-facilities/special-consideration" target="_blank" rel="noopener">Special Consideration</a>
+      <a class="support-link" href="https://library.westernsydney.edu.au/students/referencing-citation" target="_blank" rel="noopener">Referencing Guides</a>
+      <a class="support-link" href="https://www.westernsydney.edu.au/students/forms" target="_blank" rel="noopener">Student Forms</a>
+      <a class="support-link" href="https://www.westernsydney.edu.au/studysmart/home/information-skills" target="_blank" rel="noopener">Information Skills</a>
     </div>
+  </div>
+
+  <!-- ══ REFERENCES ══ -->
+  <div class="references-block">
+    <h2>References</h2>
+    <ul>
+      <li>Hartman, H. J. (2001). <em>Metacognition in learning and instruction: Theory, research and practice</em> (H. J. Hartman, Ed.; 1st ed., Vol. 19). Kluwer Academic Publishers. <a href="https://doi.org/10.1007/978-94-017-2243-8" target="_blank" rel="noopener">https://doi.org/10.1007/978-94-017-2243-8</a></li>
+      <li>Panadero, E. (2017). A review of self-regulated learning: Six models and four directions for research. <em>Frontiers in Psychology, 8</em>, 422. <a href="https://doi.org/10.3389/fpsyg.2017.00422" target="_blank" rel="noopener">https://doi.org/10.3389/fpsyg.2017.00422</a></li>
+      <li>Zimmerman, B. J., &amp; Moylan, A. R. (2009). Self-regulation: Where metacognition and motivation intersect. In D. J. Hacker, J. Dunlosky, &amp; A. C. Graesser (Eds.), <em>Handbook of metacognition in education</em> (1st ed., pp. 299–315). Routledge. <a href="https://doi.org/10.4324/9780203876428" target="_blank" rel="noopener">https://doi.org/10.4324/9780203876428</a></li>
+    </ul>
   </div>
 
 </main>
 
 <script>
+/* ══════════════════════════════════════════
+   SECTION PROGRESS — completion toggles,
+   accordion navigation, localStorage persistence
+══════════════════════════════════════════ */
+(function () {
+  const STORAGE_KEY = 'srlModuleProgress';
+  const sections = Array.from(document.querySelectorAll('.module-section[data-sec]'));
+  const checkboxes = Array.from(document.querySelectorAll('.complete-checkbox'));
+  const psItems = Array.from(document.querySelectorAll('.ps-item[data-sec]'));
+
+  function loadProgress() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveProgress(progress) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    } catch (e) {
+      /* localStorage unavailable — completion state just won't persist across visits */
+    }
+  }
+
+  function applyState(sec, isComplete) {
+    const section = sections.find(s => s.dataset.sec === sec);
+    if (section) section.classList.toggle('is-complete', isComplete);
+
+    const psItem = psItems.find(p => p.dataset.sec === sec);
+    if (psItem) psItem.classList.toggle('is-complete', isComplete);
+
+    const checkbox = checkboxes.find(c => c.dataset.sec === sec);
+    if (checkbox) checkbox.checked = isComplete;
+  }
+
+  // Restore saved state on load
+  const progress = loadProgress();
+  Object.keys(progress).forEach(sec => applyState(sec, !!progress[sec]));
+
+  // Wire up toggles
+  checkboxes.forEach(checkbox => {
+    checkbox.addEventListener('change', () => {
+      const sec = checkbox.dataset.sec;
+      const current = loadProgress();
+      current[sec] = checkbox.checked;
+      saveProgress(current);
+      applyState(sec, checkbox.checked);
+    });
+  });
+
+  /* ─── Reflection text — saved separately from completion state, so a
+     student's writing survives even if they never touch the toggle ─── */
+  const TEXT_STORAGE_KEY = 'srlReflectionText';
+  const textareas = Array.from(document.querySelectorAll('.reflection-textarea'));
+
+  function loadText() {
+    try {
+      return JSON.parse(localStorage.getItem(TEXT_STORAGE_KEY)) || {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveText(textMap) {
+    try {
+      localStorage.setItem(TEXT_STORAGE_KEY, JSON.stringify(textMap));
+    } catch (e) {
+      /* localStorage unavailable — reflections just won't persist across visits */
+    }
+  }
+
+  // Restore saved reflections on load
+  const savedText = loadText();
+  textareas.forEach(ta => {
+    const sec = ta.dataset.sec;
+    if (savedText[sec]) ta.value = savedText[sec];
+  });
+
+  // Save on every keystroke — cheap operation, no need to debounce
+  textareas.forEach(ta => {
+    ta.addEventListener('input', () => {
+      const sec = ta.dataset.sec;
+      const current = loadText();
+      current[sec] = ta.value;
+      saveText(current);
+    });
+  });
+
+  // Wire up "continue to next section" / "finish" buttons
+  document.querySelectorAll('.section-end-note').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.action === 'finish') {
+        const target = document.querySelector('.report-block');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+
+      const nextSec = btn.dataset.nextSec;
+      const nextSection = sections.find(s => s.dataset.sec === nextSec);
+      if (!nextSection) return;
+
+      nextSection.open = true;
+      // Let the browser finish expanding before scrolling
+      requestAnimationFrame(() => {
+        nextSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  });
+
+  // Wire up "This module covers" pills — open the target section (in case
+  // it's currently collapsed) before letting it scroll into view.
+  document.querySelectorAll('.ps-item[data-sec]').forEach(pill => {
+    pill.addEventListener('click', (e) => {
+      const sec = pill.dataset.sec;
+      const target = sections.find(s => s.dataset.sec === sec);
+      if (!target) return; // fall back to plain anchor navigation
+
+      e.preventDefault();
+      target.open = true;
+      requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  });
+})();
+
 function generateSRLReport() {
   const btn = document.getElementById('generate-report-btn');
   const blocks = Array.from(document.querySelectorAll('.reflection-block'));
@@ -1554,7 +1860,15 @@ function generateSRLReport() {
     }
 
     const fileSafeName = studentName ? studentName.replace(/[^a-z0-9]+/gi, '_') : 'My';
-    doc.save(`${fileSafeName}_SRL_Reflections.pdf`);
+    doc.setProperties({ title: `${fileSafeName}_SRL_Reflections` });
+
+    // Open in a new tab rather than forcing a download.
+    // Falls back to a normal download if the browser blocks the popup.
+    const blobUrl = doc.output('bloburl');
+    const newTab = window.open(blobUrl, '_blank');
+    if (!newTab) {
+      doc.save(`${fileSafeName}_SRL_Reflections.pdf`);
+    }
   } catch (err) {
     console.error(err);
     alert('Something went wrong generating the report. Please try again.');
